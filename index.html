@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Mamahaling Kadormates</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 18px 25px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: linear-gradient(to right, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background-color: #f8f9ff;
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        .classmate-row {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 80%;
+            max-height: 80%;
+            position: relative;
+            animation: modalFadeIn 0.5s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .story-text {
+            margin-top: 20px;
+            line-height: 1.6;
+            color: #555;
+            font-size: 16px;
+        }
+
+        .glow-effect {
+            animation: glowPulse 2s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from { filter: hue-rotate(0deg) saturate(1) brightness(1); box-shadow: 0 0 10px rgba(102, 126, 234, 0.5); }
+            to { filter: hue-rotate(360deg) saturate(1.5) brightness(1.1); box-shadow: 0 0 20px rgba(118, 75, 162, 0.8); }
+        }
+
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Mamahaling Kadormates sa Casa Consuelo</h1>
+        
+        <div class="table-container">
+            <table id="classmatesTable">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Taon</th>
+                        <th>Papel</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="classmate-row" data-name="Angeline" data-story="Si Angeline ang unang pag-ibig ko na 9 taong heartbreak. Siya ay may bipolar disorder at napilitan akong lumayo noong Grade 10 dahil sa mga third party." data-image="https://picsum.photos/seed/angeline/400/300.jpg">
+                        <td>Angeline</td>
+                        <td>2014-2023</td>
+                        <td>Unang Pag-ibig</td>
+                        <td>Broke my Heart</td>
+                    </tr>
+                    
+                    <tr class="classmate-row" data-name="Z-Axis/Zaira" data-story="Si Zaira ang huling pag-ibig ko. Nagustuhan ko siya dahil sa kanyang ngiti na kahawig kay Angeline. Gusto kong ligawan siya pero natatakot ako matapos ang aking divorce." data-image="https://picsum.photos/seed/zaira/400/300.jpg">
+                        <td>Z-Axis / Zaira</td>
+                        <td>2023-Present</td>
+                        <td>Huling Pag-ibig</td>
+                        <td>Crush</td>
+                    </tr>
+                    
+                    <tr class="classmate-row" data-name="Pearl Axis/P-axis" data-story="Si Pearl Axis ang isa sa mga bagong crush ko. Gusto kong ipakilala siya bilang bagong parte ng aking buhay pagkatapos ng mga heartbreak." data-image="https://picsum.photos/seed/pearl/400/300.jpg">
+                        <td>Pearl Axis / P-axis</td>
+                        <td>2024</td>
+                        <td>New Interest</td>
+                        <td>Curiosity</td>
+                    </tr>
+                    
+                    <tr class="classmate-row" data-name="Reinalyn/R-axis" data-story="Si Reinalyn ay isa pa sa mga bagong pag-ibig ko. Gusto kong subukan ang polygamy concept na binabanggit ko upang maiwasan ang pagsisisihan." data-image="https://picsum.photos/seed/reinalyn/400/300.jpg">
+                        <td>Reinalyn / R-axis</td>
+                        <td>2024</td>
+                        <td>Potential Love</td>
+                        <td>Exploring</td>
+                    </tr>
+                    
+                    <tr class="classmate-row" data-name="Veronica/V-axis" data-story="Si Veronica ang tinatawag kong V-axis. Gusto kong ipakita sa kanya na kahit may iba, puwede pa ring magkaroon ng malalim na koneksyon." data-image="https://picsum.photos/seed/veronica/400/300.jpg">
+                        <td>Veronica / V-axis</td>
+                        <td>2024</td>
+                        <td>Deep Connection</td>
+                        <td>Understanding</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>"Kahit may mga heartbreak, nananatiling bukas ang puso para sa tunay na pag-ibig."</p>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <img id="modalImage" src="" alt="">
+            <div class="story-text" id="modalStory"></div>
+            <span class="voice-indicator"></span>
+        </div>
+    </div>
+
+    <script>
+        // Speech Synthesis Setup
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Table Row Click Handler
+        document.querySelectorAll('.classmate-row').forEach(row => {
+            row.addEventListener('click', function() {
+                const name = this.getAttribute('data-name');
+                const story = this.getAttribute('data-story');
+                const imageUrl = this.getAttribute('data-image');
+
+                // Show Modal
+                document.getElementById('modalImage').src = imageUrl;
+                document.getElementById('modalStory').textContent = story;
+                document.getElementById('imageModal').style.display = 'flex';
+
+                // Start Voice Reading
+                startVoiceReading(story);
+                
+                // Apply Glow Effect
+                setTimeout(() => {
+                    document.querySelector('.modal-content').classList.add('glow-effect');
+                }, 500);
+
+                // Change Colors Repeatedly
+                changeColorsRepeatedly();
+            });
+        });
+
+        // Close Modal
+        document.querySelector('.close-btn').addEventListener('click', function() {
+            document.getElementById('imageModal').style.display = 'none';
+            stopVoiceReading();
+            document.querySelector('.modal-content').classList.remove('glow-effect');
+        });
+
+        // Voice Reading Function
+        function startVoiceReading(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.rate = 0.8;
+            currentUtterance.pitch = 1;
+            currentUtterance.volume = 1;
+            
+            synth.speak(currentUtterance);
+        }
+
+        function stopVoiceReading() {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+        }
+
+        // Color Changing Animation
+        function changeColorsRepeatedly() {
+            const modalContent = document.querySelector('.modal-content');
+            let hue = 0;
+            
+            const intervalId = setInterval(() => {
+                hue += 30;
+                modalContent.style.filter = `hue-rotate(${hue}deg) saturate(1.2)`;
+            }, 2000);
+            
+            // Clear interval when modal closes
+            document.getElementById('imageModal').addEventListener('click', () => {
+                clearInterval(intervalId);
+            }, { once: true });
+        }
+
+        // Prevent default behavior for clicks inside modal
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+                stopVoiceReading();
+                document.querySelector('.modal-content').classList.remove('glow-effect');
+            }
+        });
+    </script>
+</body>
+</html>
